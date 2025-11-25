@@ -97,8 +97,8 @@ export const calculateDeviceAutenticationBytes = (
 ): Uint8Array => {
   let decodedSessionTranscript: any;
   if (sessionTranscript instanceof Uint8Array) {
-    // assume is encoded in a DataItem
-    decodedSessionTranscript = (cborDecode(sessionTranscript) as DataItem).data;
+    const decoded = cborDecode(sessionTranscript);
+    decodedSessionTranscript = decoded instanceof DataItem ? decoded.data : decoded;
   } else {
     decodedSessionTranscript = sessionTranscript;
   }
